@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Graphs</title>
+    <style>
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    padding: 20px 10px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+h2 {
+    color: #34495e;
+    margin: 30px 0 15px 0;
+    font-size: 1.5em;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+h3 {
+    color: #2c3e50;
+    margin: 20px 0 10px 0;
+    font-size: 1.2em;
+}
+
+h4 {
+    color: #2c3e50;
+    margin: 15px 0 10px 0;
+    font-size: 1.1em;
+}
+
+.equation {
+    font-size: 1.1em;
+    margin: 15px 0;
+    padding: 10px;
+    background: #ecf0f1;
+    border-left: 4px solid #3498db;
+}
+
+.reference-text {
+    font-size: 0.95em;
+    color: #555;
+    margin: 10px 0;
+    padding: 8px;
+    background: #f9f9f9;
+    border-left: 3px solid #95a5a6;
+}
+
+.instruction {
+    color: #555;
+    margin: 10px 0;
+    font-style: italic;
+}
+
+/* Question and Part Containers */
+.question {
+    margin-bottom: 40px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.part {
+    margin: 20px 0;
+    padding: 15px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+}
+
+.subpart {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 4px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Tables */
+.value-table {
+    margin: 15px auto;
+    border-collapse: collapse;
+    font-size: 1.1em;
+}
+
+.value-table td {
+    padding: 10px 15px;
+    text-align: center;
+    border: 1px solid #ddd;
+    min-width: 60px;
+}
+
+.value-table tr:first-child td {
+    background: #3498db;
+    color: white;
+    font-weight: bold;
+}
+
+/* Input Boxes */
+.input-box {
+    width: 80px;
+    padding: 5px;
+    font-size: 1em;
+    text-align: center;
+    border: 2px solid #3498db;
+    border-radius: 4px;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+.input-box:focus {
+    outline: none;
+    border-color: #2980b9;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.5);
+}
+
+/* Buttons */
+.button-group {
+    margin: 15px 0;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.submit-btn {
+    background: #27ae60;
+    color: white;
+}
+
+.submit-btn:hover {
+    background: #229954;
+    box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+}
+
+.action-btn {
+    background: #3498db;
+    color: white;
+}
+
+.action-btn:hover {
+    background: #2980b9;
+    box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+.reset-btn {
+    background: #e74c3c;
+    color: white;
+}
+
+.reset-btn:hover {
+    background: #c0392b;
+    box-shadow: 0 2px 8px rgba(231, 76, 60, 0.3);
+}
+
+.print-btn {
+    background: #f39c12;
+    color: white;
+    font-size: 1.2em;
+    padding: 15px 30px;
+}
+
+.print-btn:hover {
+    background: #e67e22;
+    box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+}
+
+/* Feedback */
+.feedback {
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.feedback.correct {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.feedback.correct::before {
+    content: '✓ ';
+    font-size: 1.3em;
+}
+
+.feedback.incorrect {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.feedback.incorrect::before {
+    content: '✗ ';
+    font-size: 1.3em;
+}
+
+/* Reference Cards */
+.reference-card {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-left: 4px solid #ffc107;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-size: 0.95em;
+}
+
+/* Graph Container */
+.graph-container {
+    margin: 20px auto;
+    text-align: center;
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.graph-svg {
+    display: block;
+    margin: 0 auto;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.coordinates-display {
+    margin: 10px 0;
+    padding: 10px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    min-height: 30px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.95em;
+}
+
+/* Completion */
+.completion {
+    text-align: center;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.completion h2 {
+    color: white;
+    border: none;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.completion p {
+    font-size: 1.3em;
+    margin-bottom: 30px;
+}
+
+.trophy-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.trophy {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .button-group,
+    .reset-btn,
+    .submit-btn,
+    .action-btn {
+        display: none;
+    }
+    
+    .container {
+        box-shadow: none;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    button {
+        width: 100%;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Linear Graphs</h1>
+        
+        <!-- Question 1 -->
+        <div class="question" id="q1">
+            <h2>Question 1</h2>
+            <p class="equation">The variables <em>x</em> and <em>y</em> are connected by: <strong>y = 3x + 1</strong></p>
+            
+            <!-- Part (a) -->
+            <div class="part" id="q1-part-a">
+                <h3>Part (a) Complete the table</h3>
+                <table class="value-table">
+                    <tr>
+                        <td><em>x</em></td>
+                        <td>−3</td>
+                        <td>−2</td>
+                        <td>−1</td>
+                        <td>0</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td><em>y</em></td>
+                        <td>−8</td>
+                        <td><input type="text" class="input-box" id="q1-a-y1" data-answer="-5"></td>
+                        <td>−2</td>
+                        <td>1</td>
+                        <td>7</td>
+                    </tr>
+                </table>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ1PartA()">Submit</button>
+                </div>
+                <div class="feedback" id="q1-a-feedback"></div>
+            </div>
+            
+            <!-- Part (b) -->
+            <div class="part hidden" id="q1-part-b">
+                <h3>Part (b) Plot the points from the table</h3>
+                <div class="reference-card" id="q1-ref-a">
+                    <strong>Reference coordinates:</strong> (−3, −8), (−2, −5), (−1, −2), (0, 1), (2, 7)
+                </div>
+                <div class="graph-container">
+                    <svg id="q1-graph" class="graph-svg"></svg>
+                </div>
+                <div class="coordinates-display" id="q1-coords"></div>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ1PartB()">Submit</button>
+                    <button class="action-btn" onclick="undoPlot(1)">Undo Plot</button>
+                    <button class="action-btn" onclick="clearPlots(1)">Clear Plots</button>
+                </div>
+                <div class="feedback" id="q1-b-feedback"></div>
+            </div>
+            
+            <!-- Part (c) -->
+            <div class="part hidden" id="q1-part-c">
+                <h3>Part (c) Draw the graph</h3>
+                <div class="reference-card" id="q1-ref-b">
+                    <strong>Sketch reference:</strong> (−3, −8), (−2, −5), (−1, −2), (0, 1), (2, 7)
+                </div>
+                <p class="instruction">Draw a smooth line through the plotted points. You may draw in multiple strokes.</p>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ1PartC()">Submit</button>
+                    <button class="action-btn" onclick="undoStroke(1)">Undo Straight Line</button>
+                    <button class="action-btn" onclick="retryDrawing(1)">Retry Straight Line</button>
+                </div>
+                <div class="feedback" id="q1-c-feedback"></div>
+            </div>
+            
+            <!-- Part (d) -->
+            <div class="part hidden" id="q1-part-d">
+                <p class="reference-text"><em>Reference: y = mx + c where m is the gradient and c is the y-intercept.</em></p>
+                
+                <div class="subpart">
+                    <h4>Part (d)(i) State the y-intercept.</h4>
+                    <input type="text" class="input-box" id="q1-d-i" data-answer="1">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ1PartDi()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q1-di-feedback"></div>
+                </div>
+                
+                <div class="subpart hidden" id="q1-part-d-ii">
+                    <h4>Part (d)(ii) State the gradient.</h4>
+                    <input type="text" class="input-box" id="q1-d-ii" data-answer="3">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ1PartDii()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q1-dii-feedback"></div>
+                </div>
+                
+                <div class="subpart hidden" id="q1-part-d-iii">
+                    <h4>Part (d)(iii) Find the value of y when x = 1.</h4>
+                    <input type="text" class="input-box" id="q1-d-iii" data-answer="4">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ1PartDiii()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q1-diii-feedback"></div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="reset-btn" onclick="resetQuestion(1)">Reset Question 1</button>
+            </div>
+        </div>
+        
+        <!-- Question 2 -->
+        <div class="question hidden" id="q2">
+            <h2>Question 2</h2>
+            <p class="equation">The variables <em>x</em> and <em>y</em> are connected by: <strong>y = −2x + 3</strong></p>
+            
+            <!-- Part (a) -->
+            <div class="part" id="q2-part-a">
+                <h3>Part (a) Complete the table</h3>
+                <table class="value-table">
+                    <tr>
+                        <td><em>x</em></td>
+                        <td>−2</td>
+                        <td>−1</td>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td><em>y</em></td>
+                        <td>7</td>
+                        <td><input type="text" class="input-box" id="q2-a-y1" data-answer="5"></td>
+                        <td><input type="text" class="input-box" id="q2-a-y2" data-answer="3"></td>
+                        <td>1</td>
+                        <td>−3</td>
+                    </tr>
+                </table>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ2PartA()">Submit</button>
+                </div>
+                <div class="feedback" id="q2-a-feedback"></div>
+            </div>
+            
+            <!-- Part (b) -->
+            <div class="part hidden" id="q2-part-b">
+                <h3>Part (b) Plot the points from the table</h3>
+                <div class="reference-card" id="q2-ref-a">
+                    <strong>Reference coordinates:</strong> (−2, 7), (−1, 5), (0, 3), (1, 1), (3, −3)
+                </div>
+                <div class="graph-container">
+                    <svg id="q2-graph" class="graph-svg"></svg>
+                </div>
+                <div class="coordinates-display" id="q2-coords"></div>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ2PartB()">Submit</button>
+                    <button class="action-btn" onclick="undoPlot(2)">Undo Plot</button>
+                    <button class="action-btn" onclick="clearPlots(2)">Clear Plots</button>
+                </div>
+                <div class="feedback" id="q2-b-feedback"></div>
+            </div>
+            
+            <!-- Part (c) -->
+            <div class="part hidden" id="q2-part-c">
+                <h3>Part (c) Draw the graph</h3>
+                <div class="reference-card" id="q2-ref-b">
+                    <strong>Sketch reference:</strong> (−2, 7), (−1, 5), (0, 3), (1, 1), (3, −3)
+                </div>
+                <p class="instruction">Draw a smooth line through the plotted points. You may draw in multiple strokes.</p>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ2PartC()">Submit</button>
+                    <button class="action-btn" onclick="undoStroke(2)">Undo Straight Line</button>
+                    <button class="action-btn" onclick="retryDrawing(2)">Retry Straight Line</button>
+                </div>
+                <div class="feedback" id="q2-c-feedback"></div>
+            </div>
+            
+            <!-- Part (d) -->
+            <div class="part hidden" id="q2-part-d">
+                <p class="reference-text"><em>Reference: y = mx + c where m is the gradient and c is the y-intercept.</em></p>
+                
+                <div class="subpart">
+                    <h4>Part (d)(i) State the y-intercept.</h4>
+                    <input type="text" class="input-box" id="q2-d-i" data-answer="3">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ2PartDi()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q2-di-feedback"></div>
+                </div>
+                
+                <div class="subpart hidden" id="q2-part-d-ii">
+                    <h4>Part (d)(ii) State the gradient.</h4>
+                    <input type="text" class="input-box" id="q2-d-ii" data-answer="-2">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ2PartDii()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q2-dii-feedback"></div>
+                </div>
+                
+                <div class="subpart hidden" id="q2-part-d-iii">
+                    <h4>Part (d)(iii) Find the value of y when x = 2.</h4>
+                    <input type="text" class="input-box" id="q2-d-iii" data-answer="-1">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ2PartDiii()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q2-diii-feedback"></div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="reset-btn" onclick="resetQuestion(2)">Reset Question 2</button>
+            </div>
+        </div>
+        
+        <!-- Question 3 -->
+        <div class="question hidden" id="q3">
+            <h2>Question 3</h2>
+            <p class="equation">The variables <em>x</em> and <em>y</em> are connected by: <strong>y = 3x − 1</strong></p>
+            
+            <!-- Part (a) -->
+            <div class="part" id="q3-part-a">
+                <h3>Part (a) Complete the table</h3>
+                <table class="value-table">
+                    <tr>
+                        <td><em>x</em></td>
+                        <td>−1</td>
+                        <td>0</td>
+                        <td>1</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td><em>y</em></td>
+                        <td>−4</td>
+                        <td><input type="text" class="input-box" id="q3-a-y1" data-answer="-1"></td>
+                        <td><input type="text" class="input-box" id="q3-a-y2" data-answer="2"></td>
+                        <td><input type="text" class="input-box" id="q3-a-y3" data-answer="5"></td>
+                    </tr>
+                </table>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ3PartA()">Submit</button>
+                </div>
+                <div class="feedback" id="q3-a-feedback"></div>
+            </div>
+            
+            <!-- Part (b) -->
+            <div class="part hidden" id="q3-part-b">
+                <h3>Part (b) Plot the points from the table</h3>
+                <div class="reference-card" id="q3-ref-a">
+                    <strong>Reference coordinates:</strong> (−1, −4), (0, −1), (1, 2), (2, 5)
+                </div>
+                <div class="graph-container">
+                    <svg id="q3-graph" class="graph-svg"></svg>
+                </div>
+                <div class="coordinates-display" id="q3-coords"></div>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ3PartB()">Submit</button>
+                    <button class="action-btn" onclick="undoPlot(3)">Undo Plot</button>
+                    <button class="action-btn" onclick="clearPlots(3)">Clear Plots</button>
+                </div>
+                <div class="feedback" id="q3-b-feedback"></div>
+            </div>
+            
+            <!-- Part (c) -->
+            <div class="part hidden" id="q3-part-c">
+                <h3>Part (c) Draw the graph</h3>
+                <div class="reference-card" id="q3-ref-b">
+                    <strong>Sketch reference:</strong> (−1, −4), (0, −1), (1, 2), (2, 5)
+                </div>
+                <p class="instruction">Draw a smooth line through the plotted points. You may draw in multiple strokes.</p>
+                <div class="button-group">
+                    <button class="submit-btn" onclick="checkQ3PartC()">Submit</button>
+                    <button class="action-btn" onclick="undoStroke(3)">Undo Straight Line</button>
+                    <button class="action-btn" onclick="retryDrawing(3)">Retry Straight Line</button>
+                </div>
+                <div class="feedback" id="q3-c-feedback"></div>
+            </div>
+            
+            <!-- Part (d) -->
+            <div class="part hidden" id="q3-part-d">
+                <p class="reference-text"><em>Reference: y = mx + c where m is the gradient and c is the y-intercept.</em></p>
+                
+                <div class="subpart">
+                    <h4>Part (d)(i) State the y-intercept.</h4>
+                    <input type="text" class="input-box" id="q3-d-i" data-answer="-1">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ3PartDi()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q3-di-feedback"></div>
+                </div>
+                
+                <div class="subpart hidden" id="q3-part-d-ii">
+                    <h4>Part (d)(ii) State the gradient.</h4>
+                    <input type="text" class="input-box" id="q3-d-ii" data-answer="3">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ3PartDii()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q3-dii-feedback"></div>
+                </div>
+                
+                <div class="subpart hidden" id="q3-part-d-iii">
+                    <h4>Part (d)(iii) Find the value of y when x = 1.5.</h4>
+                    <input type="text" class="input-box" id="q3-d-iii" data-answer="3.5">
+                    <div class="button-group">
+                        <button class="submit-btn" onclick="checkQ3PartDiii()">Submit</button>
+                    </div>
+                    <div class="feedback" id="q3-diii-feedback"></div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="reset-btn" onclick="resetQuestion(3)">Reset Question 3</button>
+            </div>
+        </div>
+        
+        <!-- Completion Message -->
+        <div class="completion hidden" id="completion">
+            <h2>🎉 Congratulations! 🎉</h2>
+            <p>You have completed all questions!</p>
+            <div class="trophy-container">
+                <svg class="trophy" width="60" height="60" viewBox="0 0 60 60">
+                    <path d="M30 5 L35 20 L50 20 L38 30 L43 45 L30 37 L17 45 L22 30 L10 20 L25 20 Z" fill="gold" stroke="#DAA520" stroke-width="2"/>
+                    <rect x="26" y="45" width="8" height="10" fill="#DAA520"/>
+                    <rect x="20" y="55" width="20" height="3" fill="#DAA520"/>
+                </svg>
+                <button class="print-btn" onclick="window.print()">Print / Save</button>
+                <svg class="trophy" width="60" height="60" viewBox="0 0 60 60">
+                    <path d="M30 5 L35 20 L50 20 L38 30 L43 45 L30 37 L17 45 L22 30 L10 20 L25 20 Z" fill="gold" stroke="#DAA520" stroke-width="2"/>
+                    <rect x="26" y="45" width="8" height="10" fill="#DAA520"/>
+                    <rect x="20" y="55" width="20" height="3" fill="#DAA520"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+// ============================================================================
+// LINEAR GRAPHS INTERACTIVE WORKSHEET
+// ============================================================================
+// This script manages a three-question worksheet on linear graphs.
+// Each question has parts (a) through (d) that are revealed progressively.
+// Students complete tables, plot points, draw graphs, and answer questions.
+// All graph interactions use a single consistent coordinate system.
+// ============================================================================
+
+// ============================================================================
+// GLOBAL STATE
+// ============================================================================
+
+// Store the state for each question
+const state = {
+    1: {
+        equation: (x) => 3 * x + 1,
+        expectedPoints: [[-3, -8], [-2, -5], [-1, -2], [0, 1], [2, 7]],
+        window: { xMin: -3.2, xMax: 2.2, yMin: -8.2, yMax: 7.2 },
+        plottedPoints: [],
+        strokes: [],
+        currentStroke: null,
+        isDrawing: false,
+        trueCurveDrawn: false
+    },
+    2: {
+        equation: (x) => -2 * x + 3,
+        expectedPoints: [[-2, 7], [-1, 5], [0, 3], [1, 1], [3, -3]],
+        window: { xMin: -2.2, xMax: 3.2, yMin: -3.2, yMax: 7.2 },
+        plottedPoints: [],
+        strokes: [],
+        currentStroke: null,
+        isDrawing: false,
+        trueCurveDrawn: false
+    },
+    3: {
+        equation: (x) => 3 * x - 1,
+        expectedPoints: [[-1, -4], [0, -1], [1, 2], [2, 5]],
+        window: { xMin: -1.2, xMax: 2.2, yMin: -4.2, yMax: 5.2 },
+        plottedPoints: [],
+        strokes: [],
+        currentStroke: null,
+        isDrawing: false,
+        trueCurveDrawn: false
+    }
+};
+
+// Tolerances for checking
+const PLOT_TOLERANCE_X = 0.07;
+const PLOT_TOLERANCE_Y = 0.07;
+const DRAW_TOLERANCE_Y = 0.10;
+
+// ============================================================================
+// INITIALIZATION
+// ============================================================================
+
+// Initialize the worksheet when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize graphs for all questions
+    initGraph(1);
+    initGraph(2);
+    initGraph(3);
+    
+    // Set up Enter key handlers for all input boxes
+    setupEnterKeyHandlers();
+});
+
+// ============================================================================
+// GRAPH INITIALIZATION
+// ============================================================================
+
+/**
+ * Initialize a graph for a given question
+ * Creates the SVG structure with grid, axes, and interaction layer
+ */
+function initGraph(qNum) {
+    const svg = document.getElementById(`q${qNum}-graph`);
+    if (!svg) return;
+    
+    const win = state[qNum].window;
+    
+    // Set SVG dimensions (larger for comfortable interaction on 13-inch screen)
+    const width = 700;
+    const height = 500;
+    svg.setAttribute('width', width);
+    svg.setAttribute('height', height);
+    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    
+    // Define the inner plot rectangle (leave padding for labels)
+    const padding = { left: 60, right: 40, top: 40, bottom: 60 };
+    const plotRect = {
+        x: padding.left,
+        y: padding.top,
+        width: width - padding.left - padding.right,
+        height: height - padding.top - padding.bottom
+    };
+    
+    // Store plot rectangle in state for coordinate conversion
+    state[qNum].plotRect = plotRect;
+    state[qNum].svgWidth = width;
+    state[qNum].svgHeight = height;
+    
+    // Clear any existing content
+    svg.innerHTML = '';
+    
+    // Create defs for clip path
+    const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    const clipPath = document.createElementNS('http://www.w3.org/2000/svg', 'clipPath');
+    clipPath.setAttribute('id', `clip-q${qNum}`);
+    const clipRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    clipRect.setAttribute('x', plotRect.x);
+    clipRect.setAttribute('y', plotRect.y);
+    clipRect.setAttribute('width', plotRect.width);
+    clipRect.setAttribute('height', plotRect.height);
+    clipPath.appendChild(clipRect);
+    defs.appendChild(clipPath);
+    svg.appendChild(defs);
+    
+    // Create groups for different layers (order matters for z-index)
+    const gridGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    gridGroup.setAttribute('id', `q${qNum}-grid`);
+    gridGroup.style.pointerEvents = 'none';
+    svg.appendChild(gridGroup);
+    
+    const axesGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    axesGroup.setAttribute('id', `q${qNum}-axes`);
+    axesGroup.style.pointerEvents = 'none';
+    svg.appendChild(axesGroup);
+    
+    const trueCurveGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    trueCurveGroup.setAttribute('id', `q${qNum}-true-curve`);
+    trueCurveGroup.style.pointerEvents = 'none';
+    trueCurveGroup.setAttribute('clip-path', `url(#clip-q${qNum})`);
+    svg.appendChild(trueCurveGroup);
+    
+    const studentStrokesGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    studentStrokesGroup.setAttribute('id', `q${qNum}-student-strokes`);
+    studentStrokesGroup.style.pointerEvents = 'none';
+    studentStrokesGroup.setAttribute('clip-path', `url(#clip-q${qNum})`);
+    svg.appendChild(studentStrokesGroup);
+    
+    const pointsGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    pointsGroup.setAttribute('id', `q${qNum}-points`);
+    pointsGroup.style.pointerEvents = 'none';
+    pointsGroup.setAttribute('clip-path', `url(#clip-q${qNum})`);
+    svg.appendChild(pointsGroup);
+    
+    // Create transparent interaction overlay (must be on top)
+    const overlay = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    overlay.setAttribute('id', `q${qNum}-overlay`);
+    overlay.setAttribute('x', plotRect.x);
+    overlay.setAttribute('y', plotRect.y);
+    overlay.setAttribute('width', plotRect.width);
+    overlay.setAttribute('height', plotRect.height);
+    overlay.setAttribute('fill', 'transparent');
+    overlay.style.pointerEvents = 'all';
+    overlay.style.cursor = 'crosshair';
+    svg.appendChild(overlay);
+    
+    // Draw the grid and axes
+    drawGrid(qNum);
+    drawAxes(qNum);
+    
+    // Set up interaction handlers
+    setupGraphInteraction(qNum);
+}
+
+// ============================================================================
+// COORDINATE CONVERSION
+// ============================================================================
+
+/**
+ * Convert graph coordinates to SVG pixel coordinates
+ */
+function graphToSVG(qNum, gx, gy) {
+    const win = state[qNum].window;
+    const rect = state[qNum].plotRect;
+    
+    const sx = rect.x + ((gx - win.xMin) / (win.xMax - win.xMin)) * rect.width;
+    const sy = rect.y + ((win.yMax - gy) / (win.yMax - win.yMin)) * rect.height;
+    
+    return { x: sx, y: sy };
+}
+
+/**
+ * Convert SVG pixel coordinates to graph coordinates
+ */
+function svgToGraph(qNum, sx, sy) {
+    const win = state[qNum].window;
+    const rect = state[qNum].plotRect;
+    
+    const gx = win.xMin + ((sx - rect.x) / rect.width) * (win.xMax - win.xMin);
+    const gy = win.yMax - ((sy - rect.y) / rect.height) * (win.yMax - win.yMin);
+    
+    return { x: gx, y: gy };
+}
+
+/**
+ * Check if SVG coordinates are inside the plot area
+ */
+function isInsidePlotArea(qNum, sx, sy) {
+    const rect = state[qNum].plotRect;
+    return sx >= rect.x && sx <= rect.x + rect.width &&
+           sy >= rect.y && sy <= rect.y + rect.height;
+}
+
+// ============================================================================
+// GRID AND AXES DRAWING
+// ============================================================================
+
+/**
+ * Draw the grid lines
+ */
+function drawGrid(qNum) {
+    const svg = document.getElementById(`q${qNum}-graph`);
+    const gridGroup = svg.querySelector(`#q${qNum}-grid`);
+    gridGroup.innerHTML = '';
+    
+    const win = state[qNum].window;
+    const rect = state[qNum].plotRect;
+    
+    // Draw border
+    const border = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    border.setAttribute('x', rect.x);
+    border.setAttribute('y', rect.y);
+    border.setAttribute('width', rect.width);
+    border.setAttribute('height', rect.height);
+    border.setAttribute('fill', 'none');
+    border.setAttribute('stroke', '#2c3e50');
+    border.setAttribute('stroke-width', '2');
+    gridGroup.appendChild(border);
+    
+    // Minor grid lines (every 0.1)
+    const minorStep = 0.1;
+    
+    // Vertical minor grid lines
+    for (let x = Math.ceil(win.xMin / minorStep) * minorStep; x <= win.xMax; x += minorStep) {
+        if (Math.abs(x) < 1e-10) continue; // Skip x = 0 (will be drawn as axis)
+        if (Math.abs(x % 0.5) < 1e-10) continue; // Skip major grid lines
+        
+        const pos = graphToSVG(qNum, x, 0);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', pos.x);
+        line.setAttribute('y1', rect.y);
+        line.setAttribute('x2', pos.x);
+        line.setAttribute('y2', rect.y + rect.height);
+        line.setAttribute('stroke', '#b3d9ff');
+        line.setAttribute('stroke-width', '0.5');
+        gridGroup.appendChild(line);
+    }
+    
+    // Horizontal minor grid lines
+    for (let y = Math.ceil(win.yMin / minorStep) * minorStep; y <= win.yMax; y += minorStep) {
+        if (Math.abs(y) < 1e-10) continue; // Skip y = 0 (will be drawn as axis)
+        if (Math.abs(y % 0.5) < 1e-10) continue; // Skip major grid lines
+        
+        const pos = graphToSVG(qNum, 0, y);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', rect.x);
+        line.setAttribute('y1', pos.y);
+        line.setAttribute('x2', rect.x + rect.width);
+        line.setAttribute('y2', pos.y);
+        line.setAttribute('stroke', '#b3d9ff');
+        line.setAttribute('stroke-width', '0.5');
+        gridGroup.appendChild(line);
+    }
+    
+    // Major grid lines (every 0.5, but not at 0)
+    const majorStep = 0.5;
+    
+    // Vertical major grid lines
+    for (let x = Math.ceil(win.xMin / majorStep) * majorStep; x <= win.xMax; x += majorStep) {
+        if (Math.abs(x) < 1e-10) continue; // Skip x = 0 (will be drawn as axis)
+        
+        const pos = graphToSVG(qNum, x, 0);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', pos.x);
+        line.setAttribute('y1', rect.y);
+        line.setAttribute('x2', pos.x);
+        line.setAttribute('y2', rect.y + rect.height);
+        line.setAttribute('stroke', '#4d94ff');
+        line.setAttribute('stroke-width', '1');
+        gridGroup.appendChild(line);
+    }
+    
+    // Horizontal major grid lines
+    for (let y = Math.ceil(win.yMin / majorStep) * majorStep; y <= win.yMax; y += majorStep) {
+        if (Math.abs(y) < 1e-10) continue; // Skip y = 0 (will be drawn as axis)
+        
+        const pos = graphToSVG(qNum, 0, y);
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', rect.x);
+        line.setAttribute('y1', pos.y);
+        line.setAttribute('x2', rect.x + rect.width);
+        line.setAttribute('y2', pos.y);
+        line.setAttribute('stroke', '#4d94ff');
+        line.setAttribute('stroke-width', '1');
+        gridGroup.appendChild(line);
+    }
+}
+
+/**
+ * Draw the axes with labels and arrowheads
+ */
+function drawAxes(qNum) {
+    const svg = document.getElementById(`q${qNum}-graph`);
+    const axesGroup = svg.querySelector(`#q${qNum}-axes`);
+    axesGroup.innerHTML = '';
+    
+    const win = state[qNum].window;
+    const rect = state[qNum].plotRect;
+    
+    // Draw x-axis (only if y = 0 is in the window)
+    if (win.yMin <= 0 && win.yMax >= 0) {
+        const yZero = graphToSVG(qNum, 0, 0);
+        
+        const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        xAxis.setAttribute('x1', rect.x);
+        xAxis.setAttribute('y1', yZero.y);
+        xAxis.setAttribute('x2', rect.x + rect.width);
+        xAxis.setAttribute('y2', yZero.y);
+        xAxis.setAttribute('stroke', '#2c3e50');
+        xAxis.setAttribute('stroke-width', '2');
+        axesGroup.appendChild(xAxis);
+        
+        // X-axis arrowhead (right)
+        const arrowSize = 8;
+        const xArrow = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        const arrowX = rect.x + rect.width;
+        const arrowY = yZero.y;
+        xArrow.setAttribute('points', `${arrowX},${arrowY} ${arrowX - arrowSize},${arrowY - arrowSize/2} ${arrowX - arrowSize},${arrowY + arrowSize/2}`);
+        xArrow.setAttribute('fill', '#2c3e50');
+        axesGroup.appendChild(xArrow);
+        
+        // X label
+        const xLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        xLabel.setAttribute('x', rect.x + rect.width - 15);
+        xLabel.setAttribute('y', yZero.y - 10);
+        xLabel.setAttribute('font-size', '16');
+        xLabel.setAttribute('font-style', 'italic');
+        xLabel.setAttribute('fill', '#2c3e50');
+        xLabel.textContent = 'x';
+        axesGroup.appendChild(xLabel);
+        
+        // X-axis tick marks and labels
+        for (let x = Math.ceil(win.xMin); x <= Math.floor(win.xMax); x++) {
+            if (Math.abs(x) < 1e-10) continue; // Skip origin
+            
+            const pos = graphToSVG(qNum, x, 0);
+            const tick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            tick.setAttribute('x1', pos.x);
+            tick.setAttribute('y1', yZero.y - 5);
+            tick.setAttribute('x2', pos.x);
+            tick.setAttribute('y2', yZero.y + 5);
+            tick.setAttribute('stroke', '#2c3e50');
+            tick.setAttribute('stroke-width', '2');
+            axesGroup.appendChild(tick);
+            
+            const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            label.setAttribute('x', pos.x);
+            label.setAttribute('y', yZero.y + 20);
+            label.setAttribute('text-anchor', 'middle');
+            label.setAttribute('font-size', '14');
+            label.setAttribute('fill', '#2c3e50');
+            label.textContent = cleanNumber(x);
+            axesGroup.appendChild(label);
+        }
+    }
+    
+    // Draw y-axis (only if x = 0 is in the window)
+    if (win.xMin <= 0 && win.xMax >= 0) {
+        const xZero = graphToSVG(qNum, 0, 0);
+        
+        const yAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        yAxis.setAttribute('x1', xZero.x);
+        yAxis.setAttribute('y1', rect.y);
+        yAxis.setAttribute('x2', xZero.x);
+        yAxis.setAttribute('y2', rect.y + rect.height);
+        yAxis.setAttribute('stroke', '#2c3e50');
+        yAxis.setAttribute('stroke-width', '2');
+        axesGroup.appendChild(yAxis);
+        
+        // Y-axis arrowhead (top)
+        const arrowSize = 8;
+        const yArrow = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+        const arrowX = xZero.x;
+        const arrowY = rect.y;
+        yArrow.setAttribute('points', `${arrowX},${arrowY} ${arrowX - arrowSize/2},${arrowY + arrowSize} ${arrowX + arrowSize/2},${arrowY + arrowSize}`);
+        yArrow.setAttribute('fill', '#2c3e50');
+        axesGroup.appendChild(yArrow);
+        
+        // Y label
+        const yLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        yLabel.setAttribute('x', xZero.x + 15);
+        yLabel.setAttribute('y', rect.y + 15);
+        yLabel.setAttribute('font-size', '16');
+        yLabel.setAttribute('font-style', 'italic');
+        yLabel.setAttribute('fill', '#2c3e50');
+        yLabel.textContent = 'y';
+        axesGroup.appendChild(yLabel);
+        
+        // Y-axis tick marks and labels
+        for (let y = Math.ceil(win.yMin); y <= Math.floor(win.yMax); y++) {
+            if (Math.abs(y) < 1e-10) continue; // Skip origin
+            
+            const pos = graphToSVG(qNum, 0, y);
+            const tick = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            tick.setAttribute('x1', xZero.x - 5);
+            tick.setAttribute('y1', pos.y);
+            tick.setAttribute('x2', xZero.x + 5);
+            tick.setAttribute('y2', pos.y);
+            tick.setAttribute('stroke', '#2c3e50');
+            tick.setAttribute('stroke-width', '2');
+            axesGroup.appendChild(tick);
+            
+            const label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            label.setAttribute('x', xZero.x - 10);
+            label.setAttribute('y', pos.y + 5);
+            label.setAttribute('text-anchor', 'end');
+            label.setAttribute('font-size', '14');
+            label.setAttribute('fill', '#2c3e50');
+            label.textContent = cleanNumber(y);
+            axesGroup.appendChild(label);
+        }
+        
+        // Origin label (0)
+        if (win.yMin <= 0 && win.yMax >= 0) {
+            const origin = graphToSVG(qNum, 0, 0);
+            const originLabel = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            originLabel.setAttribute('x', origin.x - 10);
+            originLabel.setAttribute('y', origin.y + 20);
+            originLabel.setAttribute('text-anchor', 'end');
+            originLabel.setAttribute('font-size', '14');
+            originLabel.setAttribute('fill', '#2c3e50');
+            originLabel.textContent = '0';
+            axesGroup.appendChild(originLabel);
+        }
+    }
+}
+
+/**
+ * Clean up tiny floating-point errors in numbers
+ */
+function cleanNumber(num) {
+    if (Math.abs(num) < 1e-10) return '0';
+    return num.toString();
+}
+
+// ============================================================================
+// GRAPH INTERACTION
+// ============================================================================
+
+/**
+ * Set up mouse and touch interaction for the graph
+ */
+function setupGraphInteraction(qNum) {
+    const overlay = document.getElementById(`q${qNum}-overlay`);
+    
+    // Mouse events
+    overlay.addEventListener('mousedown', (e) => handlePointerDown(qNum, e));
+    overlay.addEventListener('mousemove', (e) => handlePointerMove(qNum, e));
+    overlay.addEventListener('mouseup', (e) => handlePointerUp(qNum, e));
+    overlay.addEventListener('mouseleave', (e) => handlePointerUp(qNum, e));
+    
+    // Touch events
+    overlay.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        handlePointerDown(qNum, touch);
+    });
+    overlay.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        handlePointerMove(qNum, touch);
+    });
+    overlay.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        handlePointerUp(qNum, e);
+    });
+}
+
+/**
+ * Handle pointer down (start of click or drawing)
+ */
+function handlePointerDown(qNum, e) {
+    const svg = document.getElementById(`q${qNum}-graph`);
+    const rect = svg.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    
+    if (!isInsidePlotArea(qNum, sx, sy)) return;
+    
+    const partC = document.getElementById(`q${qNum}-part-c`);
+    const isDrawingMode = partC && !partC.classList.contains('hidden') && !state[qNum].trueCurveDrawn;
+    
+    if (isDrawingMode) {
+        // Start drawing a stroke
+        state[qNum].isDrawing = true;
+        const graphCoord = svgToGraph(qNum, sx, sy);
+        state[qNum].currentStroke = [{ x: graphCoord.x, y: graphCoord.y }];
+    } else {
+        // Plot a point
+        const graphCoord = svgToGraph(qNum, sx, sy);
+        state[qNum].plottedPoints.push({ x: graphCoord.x, y: graphCoord.y });
+        redrawPoints(qNum);
+        updateCoordinatesDisplay(qNum);
+    }
+}
+
+/**
+ * Handle pointer move (drawing)
+ */
+function handlePointerMove(qNum, e) {
+    if (!state[qNum].isDrawing) return;
+    
+    const svg = document.getElementById(`q${qNum}-graph`);
+    const rect = svg.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    
+    if (!isInsidePlotArea(qNum, sx, sy)) return;
+    
+    const graphCoord = svgToGraph(qNum, sx, sy);
+    state[qNum].currentStroke.push({ x: graphCoord.x, y: graphCoord.y });
+    redrawStrokes(qNum);
+}
+
+/**
+ * Handle pointer up (end of drawing)
+ */
+function handlePointerUp(qNum, e) {
+    if (!state[qNum].isDrawing) return;
+    
+    state[qNum].isDrawing = false;
+    
+    // Only save strokes with sufficient points (ignore tiny accidental clicks)
+    if (state[qNum].currentStroke && state[qNum].currentStroke.length > 3) {
+        state[qNum].strokes.push(state[qNum].currentStroke);
+    }
+    
+    state[qNum].currentStroke = null;
+    redrawStrokes(qNum);
+}
+
+// ============================================================================
+// RENDERING POINTS AND STROKES
+// ============================================================================
+
+/**
+ * Redraw all plotted points
+ */
+function redrawPoints(qNum) {
+    const svg = document.getElementById(`q${qNum}-graph`);
+    const pointsGroup = svg.querySelector(`#q${qNum}-points`);
+    pointsGroup.innerHTML = '';
+    
+    // Draw student plotted points
+    state[qNum].plottedPoints.forEach(pt => {
+        const pos = graphToSVG(qNum, pt.x, pt.y);
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', pos.x);
+        circle.setAttribute('cy', pos.y);
+        circle.setAttribute('r', '5');
+        circle.setAttribute('fill', 'red');
+        circle.setAttribute('stroke', 'darkred');
+        circle.setAttribute('stroke-width', '1');
+        pointsGroup.appendChild(circle);
+    });
+}
+
+/**
+ * Redraw all student strokes
+ */
+function redrawStrokes(qNum) {
+    const svg = document.getElementById(`q${qNum}-graph`);
+    const strokesGroup = svg.querySelector(`#q${qNum}-student-strokes`);
+    strokesGroup.innerHTML = '';
+    
+    // Draw completed strokes
+    state[qNum].strokes.forEach(stroke => {
+        drawStroke(qNum, stroke, strokesGroup);
+    });
+    
+    // Draw current stroke being drawn
+    if (state[qNum].currentStroke && state[qNum].currentStroke.length > 1) {
+        drawStroke(qNum, state[qNum].currentStroke, strokesGroup);
+    }
+}
+
+/**
+ * Draw a single stroke
+ */
+function drawStroke(qNum, stroke, group) {
+    if (stroke.length < 2) return;
+    
+    let pathData = '';
+    stroke.forEach((pt, i) => {
+        const pos = graphToSVG(qNum, pt.x, pt.y);
+        if (i === 0) {
+            pathData += `M ${pos.x} ${pos.y}`;
+        } else {
+            pathData += ` L ${pos.x} ${pos.y}`;
+        }
+    });
+    
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', pathData);
+    path.setAttribute('stroke', 'red');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('fill', 'none');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    group.appendChild(path);
+}
+
+/**
+ * Draw the true curve for a question
+ */
+function drawTrueCurve(qNum) {
+    const svg = document.getElementById(`q${qNum}-graph`);
+    const curveGroup = svg.querySelector(`#q${qNum}-true-curve`);
+    curveGroup.innerHTML = '';
+    
+    const win = state[qNum].window;
+    const equation = state[qNum].equation;
+    
+    // Sample points along the curve
+    const numSamples = 200;
+    let pathData = '';
+    
+    for (let i = 0; i <= numSamples; i++) {
+        const t = i / numSamples;
+        const x = win.xMin + t * (win.xMax - win.xMin);
+        const y = equation(x);
+        
+        const pos = graphToSVG(qNum, x, y);
+        
+        if (i === 0) {
+            pathData += `M ${pos.x} ${pos.y}`;
+        } else {
+            pathData += ` L ${pos.x} ${pos.y}`;
+        }
+    }
+    
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', pathData);
+    path.setAttribute('stroke', 'blue');
+    path.setAttribute('stroke-width', '2');
+    path.setAttribute('fill', 'none');
+    curveGroup.appendChild(path);
+    
+    state[qNum].trueCurveDrawn = true;
+}
+
+/**
+ * Update the coordinates display below the graph
+ */
+function updateCoordinatesDisplay(qNum) {
+    const display = document.getElementById(`q${qNum}-coords`);
+    if (!display) return;
+    
+    if (state[qNum].plottedPoints.length === 0) {
+        display.textContent = '';
+        return;
+    }
+    
+    const coords = state[qNum].plottedPoints.map(pt => 
+        `(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`
+    ).join(', ');
+    
+    display.textContent = `Plotted: ${coords}`;
+}
+
+// ============================================================================
+// PLOTTING ACTIONS
+// ============================================================================
+
+/**
+ * Undo the last plotted point
+ */
+function undoPlot(qNum) {
+    if (state[qNum].plottedPoints.length > 0) {
+        state[qNum].plottedPoints.pop();
+        redrawPoints(qNum);
+        updateCoordinatesDisplay(qNum);
+    }
+}
+
+/**
+ * Clear all plotted points
+ */
+function clearPlots(qNum) {
+    state[qNum].plottedPoints = [];
+    redrawPoints(qNum);
+    updateCoordinatesDisplay(qNum);
+}
+
+/**
+ * Undo the last stroke
+ */
+function undoStroke(qNum) {
+    if (state[qNum].strokes.length > 0) {
+        state[qNum].strokes.pop();
+        redrawStrokes(qNum);
+    }
+}
+
+/**
+ * Clear all strokes
+ */
+function retryDrawing(qNum) {
+    state[qNum].strokes = [];
+    state[qNum].currentStroke = null;
+    redrawStrokes(qNum);
+}
+
+// ============================================================================
+// CHECKING FUNCTIONS
+// ============================================================================
+
+/**
+ * Check if a numeric answer is correct
+ */
+function checkNumericAnswer(input, expected, tolerance = 0.01) {
+    const value = parseFloat(input.value.trim());
+    if (isNaN(value)) return false;
+    return Math.abs(value - expected) <= tolerance;
+}
+
+/**
+ * Check if all expected points are plotted
+ */
+function checkPlottedPoints(qNum) {
+    const expected = state[qNum].expectedPoints;
+    const plotted = state[qNum].plottedPoints;
+    
+    if (plotted.length !== expected.length) return false;
+    
+    // Create a copy of plotted points to track matches
+    const remaining = [...plotted];
+    
+    // Try to match each expected point
+    for (const [ex, ey] of expected) {
+        let matched = false;
+        
+        for (let i = 0; i < remaining.length; i++) {
+            const pt = remaining[i];
+            if (Math.abs(pt.x - ex) <= PLOT_TOLERANCE_X && 
+                Math.abs(pt.y - ey) <= PLOT_TOLERANCE_Y) {
+                remaining.splice(i, 1);
+                matched = true;
+                break;
+            }
+        }
+        
+        if (!matched) return false;
+    }
+    
+    return true;
+}
+
+/**
+ * Check if the drawn curve is correct using checkpoint-based validation
+ */
+function checkDrawnCurve(qNum) {
+    const strokes = state[qNum].strokes;
+    if (strokes.length === 0) return false;
+    
+    const equation = state[qNum].equation;
+    const win = state[qNum].window;
+    
+    // Generate checkpoints across the domain
+    const numCheckpoints = 50;
+    const checkpoints = [];
+    
+    for (let i = 0; i <= numCheckpoints; i++) {
+        const t = i / numCheckpoints;
+        const x = win.xMin + t * (win.xMax - win.xMin);
+        const expectedY = equation(x);
+        checkpoints.push({ x, y: expectedY });
+    }
+    
+    // Flatten all stroke points into one array
+    const allPoints = [];
+    strokes.forEach(stroke => {
+        stroke.forEach(pt => allPoints.push(pt));
+    });
+    
+    if (allPoints.length < 10) return false; // Too few points drawn
+    
+    // Check if each checkpoint is close to at least one drawn point
+    let matchedCheckpoints = 0;
+    
+    for (const checkpoint of checkpoints) {
+        let found = false;
+        
+        for (const pt of allPoints) {
+            // Check if this drawn point is close to the checkpoint
+            const dx = Math.abs(pt.x - checkpoint.x);
+            const dy = Math.abs(pt.y - checkpoint.y);
+            
+            if (dx <= 0.15 && dy <= DRAW_TOLERANCE_Y) {
+                found = true;
+                break;
+            }
+        }
+        
+        if (found) matchedCheckpoints++;
+    }
+    
+    // Require at least 80% of checkpoints to be covered
+    const coverage = matchedCheckpoints / checkpoints.length;
+    return coverage >= 0.80;
+}
+
+/**
+ * Show feedback message
+ */
+function showFeedback(elementId, isCorrect, message = '') {
+    const feedback = document.getElementById(elementId);
+    feedback.className = 'feedback ' + (isCorrect ? 'correct' : 'incorrect');
+    feedback.textContent = message || (isCorrect ? 'Correct!' : 'Incorrect. Please try again.');
+}
+
+/**
+ * Reveal an element and scroll to it
+ */
+function revealAndScroll(elementId) {
+    const element = document.getElementById(elementId);
+    element.classList.remove('hidden');
+    setTimeout(() => {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+}
+
+// ============================================================================
+// QUESTION 1 CHECKING
+// ============================================================================
+
+function checkQ1PartA() {
+    const input = document.getElementById('q1-a-y1');
+    const isCorrect = checkNumericAnswer(input, -5);
+    
+    showFeedback('q1-a-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q1-part-b');
+    }
+}
+
+function checkQ1PartB() {
+    const isCorrect = checkPlottedPoints(1);
+    
+    showFeedback('q1-b-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q1-part-c');
+    }
+}
+
+function checkQ1PartC() {
+    const isCorrect = checkDrawnCurve(1);
+    
+    showFeedback('q1-c-feedback', isCorrect);
+    
+    if (isCorrect) {
+        // Remove student strokes and draw true curve
+        state[1].strokes = [];
+        redrawStrokes(1);
+        drawTrueCurve(1);
+        
+        // Clear coordinates display
+        document.getElementById('q1-coords').textContent = '';
+        
+        revealAndScroll('q1-part-d');
+    }
+}
+
+function checkQ1PartDi() {
+    const input = document.getElementById('q1-d-i');
+    const isCorrect = checkNumericAnswer(input, 1);
+    
+    showFeedback('q1-di-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q1-part-d-ii');
+    }
+}
+
+function checkQ1PartDii() {
+    const input = document.getElementById('q1-d-ii');
+    const isCorrect = checkNumericAnswer(input, 3);
+    
+    showFeedback('q1-dii-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q1-part-d-iii');
+    }
+}
+
+function checkQ1PartDiii() {
+    const input = document.getElementById('q1-d-iii');
+    const isCorrect = checkNumericAnswer(input, 4);
+    
+    showFeedback('q1-diii-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q2');
+    }
+}
+
+// ============================================================================
+// QUESTION 2 CHECKING
+// ============================================================================
+
+function checkQ2PartA() {
+    const input1 = document.getElementById('q2-a-y1');
+    const input2 = document.getElementById('q2-a-y2');
+    const isCorrect = checkNumericAnswer(input1, 5) && checkNumericAnswer(input2, 3);
+    
+    showFeedback('q2-a-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q2-part-b');
+    }
+}
+
+function checkQ2PartB() {
+    const isCorrect = checkPlottedPoints(2);
+    
+    showFeedback('q2-b-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q2-part-c');
+    }
+}
+
+function checkQ2PartC() {
+    const isCorrect = checkDrawnCurve(2);
+    
+    showFeedback('q2-c-feedback', isCorrect);
+    
+    if (isCorrect) {
+        // Remove student strokes and draw true curve
+        state[2].strokes = [];
+        redrawStrokes(2);
+        drawTrueCurve(2);
+        
+        // Clear coordinates display
+        document.getElementById('q2-coords').textContent = '';
+        
+        revealAndScroll('q2-part-d');
+    }
+}
+
+function checkQ2PartDi() {
+    const input = document.getElementById('q2-d-i');
+    const isCorrect = checkNumericAnswer(input, 3);
+    
+    showFeedback('q2-di-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q2-part-d-ii');
+    }
+}
+
+function checkQ2PartDii() {
+    const input = document.getElementById('q2-d-ii');
+    const isCorrect = checkNumericAnswer(input, -2);
+    
+    showFeedback('q2-dii-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q2-part-d-iii');
+    }
+}
+
+function checkQ2PartDiii() {
+    const input = document.getElementById('q2-d-iii');
+    const isCorrect = checkNumericAnswer(input, -1);
+    
+    showFeedback('q2-diii-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q3');
+    }
+}
+
+// ============================================================================
+// QUESTION 3 CHECKING
+// ============================================================================
+
+function checkQ3PartA() {
+    const input1 = document.getElementById('q3-a-y1');
+    const input2 = document.getElementById('q3-a-y2');
+    const input3 = document.getElementById('q3-a-y3');
+    const isCorrect = checkNumericAnswer(input1, -1) && 
+                      checkNumericAnswer(input2, 2) && 
+                      checkNumericAnswer(input3, 5);
+    
+    showFeedback('q3-a-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q3-part-b');
+    }
+}
+
+function checkQ3PartB() {
+    const isCorrect = checkPlottedPoints(3);
+    
+    showFeedback('q3-b-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q3-part-c');
+    }
+}
+
+function checkQ3PartC() {
+    const isCorrect = checkDrawnCurve(3);
+    
+    showFeedback('q3-c-feedback', isCorrect);
+    
+    if (isCorrect) {
+        // Remove student strokes and draw true curve
+        state[3].strokes = [];
+        redrawStrokes(3);
+        drawTrueCurve(3);
+        
+        // Clear coordinates display
+        document.getElementById('q3-coords').textContent = '';
+        
+        revealAndScroll('q3-part-d');
+    }
+}
+
+function checkQ3PartDi() {
+    const input = document.getElementById('q3-d-i');
+    const isCorrect = checkNumericAnswer(input, -1);
+    
+    showFeedback('q3-di-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q3-part-d-ii');
+    }
+}
+
+function checkQ3PartDii() {
+    const input = document.getElementById('q3-d-ii');
+    const isCorrect = checkNumericAnswer(input, 3);
+    
+    showFeedback('q3-dii-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('q3-part-d-iii');
+    }
+}
+
+function checkQ3PartDiii() {
+    const input = document.getElementById('q3-d-iii');
+    const isCorrect = checkNumericAnswer(input, 3.5);
+    
+    showFeedback('q3-diii-feedback', isCorrect);
+    
+    if (isCorrect) {
+        revealAndScroll('completion');
+    }
+}
+
+// ============================================================================
+// RESET FUNCTIONS
+// ============================================================================
+
+/**
+ * Reset a question to its initial state
+ */
+function resetQuestion(qNum) {
+    // Reset state
+    state[qNum].plottedPoints = [];
+    state[qNum].strokes = [];
+    state[qNum].currentStroke = null;
+    state[qNum].isDrawing = false;
+    state[qNum].trueCurveDrawn = false;
+    
+    // Clear all inputs
+    const question = document.getElementById(`q${qNum}`);
+    const inputs = question.querySelectorAll('.input-box');
+    inputs.forEach(input => input.value = '');
+    
+    // Clear all feedback
+    const feedbacks = question.querySelectorAll('.feedback');
+    feedbacks.forEach(feedback => {
+        feedback.className = 'feedback';
+        feedback.textContent = '';
+    });
+    
+    // Hide later parts
+    const parts = ['b', 'c', 'd'];
+    parts.forEach(part => {
+        const element = document.getElementById(`q${qNum}-part-${part}`);
+        if (element) element.classList.add('hidden');
+    });
+    
+    // Hide subparts of part d
+    const subparts = ['ii', 'iii'];
+    subparts.forEach(sub => {
+        const element = document.getElementById(`q${qNum}-part-d-${sub}`);
+        if (element) element.classList.add('hidden');
+    });
+    
+    // Reinitialize the graph
+    initGraph(qNum);
+    
+    // Clear coordinates display
+    const coords = document.getElementById(`q${qNum}-coords`);
+    if (coords) coords.textContent = '';
+    
+    // Scroll to question
+    question.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ============================================================================
+// ENTER KEY HANDLING
+// ============================================================================
+
+/**
+ * Set up Enter key handlers for all input boxes
+ */
+function setupEnterKeyHandlers() {
+    // Question 1
+    document.getElementById('q1-a-y1').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ1PartA();
+    });
+    document.getElementById('q1-d-i').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ1PartDi();
+    });
+    document.getElementById('q1-d-ii').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ1PartDii();
+    });
+    document.getElementById('q1-d-iii').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ1PartDiii();
+    });
+    
+    // Question 2
+    document.getElementById('q2-a-y1').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ2PartA();
+    });
+    document.getElementById('q2-a-y2').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ2PartA();
+    });
+    document.getElementById('q2-d-i').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ2PartDi();
+    });
+    document.getElementById('q2-d-ii').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ2PartDii();
+    });
+    document.getElementById('q2-d-iii').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ2PartDiii();
+    });
+    
+    // Question 3
+    document.getElementById('q3-a-y1').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ3PartA();
+    });
+    document.getElementById('q3-a-y2').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ3PartA();
+    });
+    document.getElementById('q3-a-y3').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ3PartA();
+    });
+    document.getElementById('q3-d-i').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ3PartDi();
+    });
+    document.getElementById('q3-d-ii').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ3PartDii();
+    });
+    document.getElementById('q3-d-iii').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkQ3PartDiii();
+    });
+}
+</script>
+</body>
+</html>
